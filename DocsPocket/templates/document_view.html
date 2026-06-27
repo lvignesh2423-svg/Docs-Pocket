@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Document - Docs Pocket</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="stars-container">
+        <div class="stars"></div>
+        <div class="twinkling"></div>
+        <div class="clouds"></div>
+    </div>
+    
+    <nav class="navbar">
+        <div class="nav-brand">📚 Docs Pocket</div>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('add_document') }}">Add Document</a>
+            <a href="{{ url_for('documents_list') }}" class="active">My Documents</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+    
+    <div class="view-container">
+        <div class="view-card">
+            <div class="view-header">
+                <h2>{{ doc.doc_name }}</h2>
+                <div class="view-actions">
+                    <a href="{{ url_for('download_document', doc_id=doc.id) }}" class="btn-download">⬇️ Download</a>
+                    <a href="{{ url_for('documents_list') }}" class="btn-back">← Back</a>
+                </div>
+            </div>
+            <div class="view-body">
+                <div class="file-info">
+                    <p><strong>📄 File:</strong> {{ doc.original_filename }}</p>
+                    <p><strong>🏷️ Purpose:</strong> {{ doc.doc_purpose }}</p>
+                    <p><strong>📅 Uploaded:</strong> {{ doc.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+                    <p><strong>📦 Size:</strong> {{ (doc.file_size / 1024)|round(1) }} KB</p>
+                    <p><strong>🔧 Type:</strong> {{ doc.file_type.upper() }}</p>
+                </div>
+                <div class="file-preview">
+                    <p>Preview not available for this file type.</p>
+                    <p>Click download to view the file locally.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

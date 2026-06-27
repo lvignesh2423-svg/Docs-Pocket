@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docs Pocket - Smart Document Storage</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="landing-page">
+    <div class="stars-container">
+        <div class="stars"></div>
+        <div class="twinkling"></div>
+        <div class="clouds"></div>
+    </div>
+    
+    <div class="hero-section">
+        <div class="hero-content">
+            <h1 class="glow-text">📚 Docs Pocket</h1>
+            <p class="tagline">Your Smart Document Organizer</p>
+            <p class="description">Store, organize, and access all your documents from anywhere</p>
+            <div class="cta-buttons">
+                <a href="{{ url_for('login') }}" class="btn-primary">Login</a>
+                <a href="{{ url_for('register') }}" class="btn-secondary">Create Account</a>
+            </div>
+        </div>
+        <div class="features">
+            <div class="feature-card">
+                <span class="feature-icon">📄</span>
+                <h3>All File Types</h3>
+                <p>PDF, PPT, Excel, Word, Source Code & more</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🏷️</span>
+                <h3>Tag Organization</h3>
+                <p>Organize by purpose, auto-categorization</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🔒</span>
+                <h3>Secure Account</h3>
+                <p>Your data is private and secure</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
